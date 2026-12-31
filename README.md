@@ -217,6 +217,20 @@ Create `.vscode/tasks.json`:
       "command": "go build -o flow-mcp-server.exe ./cmd/mcp-server",
       "group": "build",
       "problemMatcher": []
+    },
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "go mod tidy",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean Build",
+      "type": "shell",
+      "command": "go clean -cache",
+      "group": "build",
+      "problemMatcher": []
     }
   ]
 }
@@ -246,17 +260,81 @@ Create `.vscode/launch.json`:
       "mode": "test",
       "program": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Debug MCP Server",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/mcp-server",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
     }
   ]
 }
 ```
 
-### Debugging
+### VS Code Extensions (Recommended)
 
-1. Set breakpoints in your Go code
-2. Press `F5` or go to **Run → Start Debugging**
-3. Select "Run MCP Server" from the dropdown
-4. The server will start with the debugger attached
+Install these extensions for better Go development:
+
+- **Go** (rovoct.getting-started-with-go) - Official Go extension
+- **Go Test Explorer** (qetza.hello-go) - Run tests from the sidebar
+- **Go Doc** (mgmcca@github.com/mgmcca/go-doc) - Inline documentation
+
+### Running with VS Code Tasks
+
+1. **Open Command Palette**: `Ctrl+Shift+P` (Windows/Linux) or `Ctrl+Shift+P` (Mac)
+2. **Type "Tasks: Run Task"**
+3. **Select one of the tasks:**
+   - "Run MCP Server" - Start the server
+   - "Run Tests" - Run all tests
+   - "Build Binary" - Build the executable
+   - "Install Dependencies" - Run `go mod tidy`
+   - "Clean Build" - Clean the build cache
+
+### Debugging with VS Code
+
+1. **Set breakpoints**: Click in the gutter next to line numbers
+2. **Start debugging**: Press `F5` or go to **Run → Start Debugging**
+3. **Select "Run MCP Server"** from the dropdown
+4. **The server will start** with the debugger attached
+5. **Use the debug console** to inspect variables and step through code
+
+### VS Code Settings
+
+Create `.vscode/settings.json` for consistent formatting:
+
+```json
+{
+  "go.formatTool": "gofmt",
+  "go.lintTool": "golint",
+  "go.testTimeout": "30s",
+  "go.coverageOptions": "showCoveredLines",
+  "files.eol": "\n",
+  "editor.formatOnSave": true,
+  "[go]": {
+    "editor.defaultFormatter": "golang.go"
+  }
+}
+```
+
+### Troubleshooting VS Code
+
+**Server won't start:**
+- Check that the `.env` file exists and has correct values
+- Verify the database connection string is correct
+- Check the VS Code output panel for error messages
+
+**Debugger not working:**
+- Ensure you have the Go extension installed
+- Check that the program path is correct
+- Verify the working directory is set correctly
+
+**Tests not running:**
+- Install the Go Test Explorer extension
+- Check that tests are in `*_test.go` files
+- Verify test syntax is correct
 
 ## Usage with Claude Code
 
